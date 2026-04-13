@@ -1,0 +1,18 @@
+#!/bin/bash
+
+echo "Checking U-25..."
+
+result=$(find / \
+\( -path /proc -o -path /sys -o -path /dev -o -path /run -o -path /snap -o -path /tmp -o -path /var/tmp \) -prune -o \
+-type f -perm -0002 -print 2>/dev/null | wc -l)
+
+if [ $result -ge 1 ]
+then
+    echo "U-25: Chuiyak"
+    echo "------------------"
+    find / \
+    \( -path /proc -o -path /sys -o -path /dev -o -path /run -o -path /snap -o -path /tmp -o -path /var/tmp \) -prune -o \
+    -type f -perm -0002 -print 2>/dev/null
+else
+    echo "U-25: Yangho"
+fi
